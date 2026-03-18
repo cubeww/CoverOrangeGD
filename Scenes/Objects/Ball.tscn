@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://vvxnr5mpqq8b"]
+
+[ext_resource type="Texture2D" uid="uid://d36qbpljkl4ts" path="res://Textures/Ball.png" id="1_8ytrf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kyrtd"]
+friction = 0.1
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p8t6o"]
+radius = 52.31
+
+[node name="Ball" type="RigidBody2D" unique_id=538292842]
+physics_material_override = SubResource("PhysicsMaterial_kyrtd")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1827435566]
+texture = ExtResource("1_8ytrf")
+offset = Vector2(3.425, 3.795)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1304045572]
+shape = SubResource("CircleShape2D_p8t6o")

@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://c3yls6cs6vhon"]
+
+[ext_resource type="Script" uid="uid://y3ch712fcdex" path="res://Scripts/Bomb.cs" id="1_1xih2"]
+[ext_resource type="SpriteFrames" uid="uid://bhvtwovfatg55" path="res://SpriteFrames/Bomb.tres" id="2_luf1c"]
+[ext_resource type="Texture2D" uid="uid://cq3u5qa30468a" path="res://Textures/Boom.png" id="3_4pshg"]
+[ext_resource type="AudioStream" uid="uid://dsb5rtpougdtj" path="res://Audio/Bomb.mp3" id="3_luf1c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iiucn"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(0, 0, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bugvj"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(403, 0, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0llsd"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(806, 0, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjlyp"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(1209, 0, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upajc"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(0, 342, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83lmc"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(403, 342, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkgyk"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(806, 342, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j8q5"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(1209, 342, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08111"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(0, 684, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1qr6"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(403, 684, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sd1wl"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(806, 684, 403, 342)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2rb0"]
+atlas = ExtResource("3_4pshg")
+region = Rect2(1209, 684, 403, 342)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_inx8q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iiucn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bugvj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0llsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjlyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upajc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83lmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkgyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0j8q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08111")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1qr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sd1wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2rb0")
+}],
+"loop": false,
+"name": &"boom",
+"speed": 40.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4pshg"]
+radius = 23.194826
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iiucn"]
+radius = 120.0
+
+[node name="Bomb" type="RigidBody2D" unique_id=2008995271]
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_1xih2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=998203436]
+sprite_frames = ExtResource("2_luf1c")
+autoplay = "default"
+offset = Vector2(4.59, -11.445)
+
+[node name="Boom" type="AnimatedSprite2D" parent="." unique_id=118224243]
+visible = false
+sprite_frames = SubResource("SpriteFrames_inx8q")
+animation = &"boom"
+frame = 11
+frame_progress = 1.0
+offset = Vector2(-26.7, 8.725)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=189362051]
+shape = SubResource("CircleShape2D_4pshg")
+
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=1201118402]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=1734456971]
+shape = SubResource("CircleShape2D_iiucn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=540295539]
+stream = ExtResource("3_luf1c")

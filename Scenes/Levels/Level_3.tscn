@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cxhqqa6sy224x"]
+
+[ext_resource type="PackedScene" uid="uid://dghf4mjwr21nd" path="res://Scenes/LevelController.tscn" id="3_62evj"]
+[ext_resource type="PackedScene" uid="uid://u167dtokdsgo" path="res://Scenes/Objects/Triangle.tscn" id="3_ckbkd"]
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="4_lk1ev"]
+[ext_resource type="PackedScene" uid="uid://fv7powaitc80" path="res://Scenes/Objects/Bucket.tscn" id="4_x5s1r"]
+[ext_resource type="Texture2D" uid="uid://b4nv71ri1y2mv" path="res://Textures/Ground_3.png" id="5_cbup6"]
+[ext_resource type="PackedScene" uid="uid://b17ggar4b6dc7" path="res://Scenes/Objects/Orange.tscn" id="6_lk1ev"]
+[ext_resource type="PackedScene" uid="uid://ccw1h30276ps1" path="res://Scenes/Objects/Apple.tscn" id="7_cbup6"]
+[ext_resource type="PackedScene" uid="uid://c3yls6cs6vhon" path="res://Scenes/Objects/Bomb.tscn" id="8_cbup6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f40pd"]
+size = Vector2(310, 154)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3t3yw"]
+size = Vector2(253, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbqsy"]
+size = Vector2(253, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfk0r"]
+size = Vector2(33, 103)
+
+[node name="Level" type="Node2D" unique_id=1696807419]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=597407398]
+texture = ExtResource("4_lk1ev")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="LevelController" parent="." unique_id=1141996700 instance=ExtResource("3_62evj")]
+placementScenes = Array[PackedScene]([ExtResource("3_ckbkd"), ExtResource("3_ckbkd"), ExtResource("3_ckbkd")])
+
+[node name="Triangle" parent="." unique_id=538292842 instance=ExtResource("3_ckbkd")]
+position = Vector2(370, 576)
+freeze = true
+
+[node name="Triangle2" parent="." unique_id=1899386995 instance=ExtResource("3_ckbkd")]
+position = Vector2(523, 575)
+freeze = true
+
+[node name="Triangle3" parent="." unique_id=571959623 instance=ExtResource("3_ckbkd")]
+position = Vector2(772, 574)
+freeze = true
+
+[node name="Triangle4" parent="." unique_id=313840615 instance=ExtResource("3_ckbkd")]
+position = Vector2(925, 573)
+freeze = true
+
+[node name="Bucket" parent="." unique_id=1192638296 instance=ExtResource("4_x5s1r")]
+position = Vector2(395, 721)
+freeze = true
+
+[node name="Bucket2" parent="." unique_id=1415544688 instance=ExtResource("4_x5s1r")]
+position = Vector2(395, 854)
+freeze = true
+
+[node name="Bucket3" parent="." unique_id=668165493 instance=ExtResource("4_x5s1r")]
+position = Vector2(889, 720)
+freeze = true
+
+[node name="Bucket4" parent="." unique_id=1893838818 instance=ExtResource("4_x5s1r")]
+position = Vector2(889, 853)
+freeze = true
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1043475122]
+position = Vector2(649, 771)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1595202098]
+texture = ExtResource("5_cbup6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1681541567]
+position = Vector2(-7, 62)
+shape = SubResource("RectangleShape2D_f40pd")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=122870260]
+position = Vector2(-203.00002, -35.000004)
+rotation = 0.9424778
+shape = SubResource("RectangleShape2D_3t3yw")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=165483553]
+position = Vector2(193, -31)
+rotation = -0.9424778
+shape = SubResource("RectangleShape2D_wbqsy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Ground" unique_id=1401738002]
+position = Vector2(-146.5, -66.5)
+shape = SubResource("RectangleShape2D_hfk0r")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Ground" unique_id=461928466]
+position = Vector2(132, -66)
+shape = SubResource("RectangleShape2D_hfk0r")
+
+[node name="Orange" parent="." unique_id=1914092707 instance=ExtResource("6_lk1ev")]
+position = Vector2(519, 461)
+
+[node name="Apple" parent="." unique_id=403067699 instance=ExtResource("7_cbup6")]
+position = Vector2(768, 460)
+
+[node name="Bomb" parent="." unique_id=2008995271 instance=ExtResource("8_cbup6")]
+position = Vector2(442, 592)
+
+[node name="Bomb2" parent="." unique_id=112923503 instance=ExtResource("8_cbup6")]
+position = Vector2(844, 589)

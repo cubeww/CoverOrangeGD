@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://u167dtokdsgo"]
+
+[ext_resource type="Texture2D" uid="uid://cksc2a6gckchj" path="res://Textures/Triangle.png" id="2_d1k2i"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kyrtd"]
+friction = 0.1
+bounce = 0.1
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_d1k2i"]
+points = PackedVector2Array(-4, -70, 73, 62, -81, 62)
+
+[node name="Triangle" type="RigidBody2D" unique_id=538292842]
+physics_material_override = SubResource("PhysicsMaterial_kyrtd")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1827435566]
+texture = ExtResource("2_d1k2i")
+offset = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1304045572]
+shape = SubResource("ConvexPolygonShape2D_d1k2i")

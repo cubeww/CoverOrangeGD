@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ccw1h30276ps1"]
+
+[ext_resource type="Script" uid="uid://bw0t7bew4nkqa" path="res://Scripts/Orange.cs" id="1_jc2x0"]
+[ext_resource type="SpriteFrames" uid="uid://bjj5wudhp0ig3" path="res://SpriteFrames/Apple.tres" id="2_jc2x0"]
+[ext_resource type="AudioStream" uid="uid://daepq3qd7yxx0" path="res://Audio/Fear.mp3" id="3_j6vfn"]
+[ext_resource type="AudioStream" uid="uid://b1p3ei5bujfyu" path="res://Audio/Sweat.mp3" id="4_1edew"]
+[ext_resource type="AudioStream" uid="uid://hkfwsua8cdyj" path="res://Audio/Infect.mp3" id="5_7yf1f"]
+[ext_resource type="AudioStream" uid="uid://d3go6upppu7x5" path="res://Audio/Mama.mp3" id="6_xebch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q8yj7"]
+radius = 44.0
+
+[node name="Apple" type="RigidBody2D" unique_id=1914092707 groups=["orange"]]
+mass = 0.1
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_jc2x0")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089675934]
+sprite_frames = ExtResource("2_jc2x0")
+animation = &"hand"
+offset = Vector2(2.38, -19.845)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=636287099]
+shape = SubResource("CircleShape2D_q8yj7")
+
+[node name="FearSound" type="AudioStreamPlayer" parent="." unique_id=1640525850]
+stream = ExtResource("3_j6vfn")
+
+[node name="SweatSound" type="AudioStreamPlayer" parent="." unique_id=1609812465]
+stream = ExtResource("4_1edew")
+
+[node name="InfectSound" type="AudioStreamPlayer" parent="." unique_id=310147164]
+stream = ExtResource("5_7yf1f")
+
+[node name="LeaveSound" type="AudioStreamPlayer" parent="." unique_id=234151693]
+stream = ExtResource("6_xebch")

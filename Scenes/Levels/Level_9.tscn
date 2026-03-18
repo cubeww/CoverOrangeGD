@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://b1ekkrscp241t"]
+
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="1_mmgbh"]
+[ext_resource type="PackedScene" uid="uid://dghf4mjwr21nd" path="res://Scenes/LevelController.tscn" id="2_1c3qq"]
+[ext_resource type="PackedScene" uid="uid://dmq2tnqrp0eyd" path="res://Scenes/Objects/Box.tscn" id="3_xd41y"]
+[ext_resource type="Texture2D" uid="uid://dxwnbk7o1mihw" path="res://Textures/Ground_10.png" id="4_mmgbh"]
+[ext_resource type="PackedScene" uid="uid://cdnhquvoc8f35" path="res://Scenes/Objects/Wheel.tscn" id="4_xd41y"]
+[ext_resource type="PackedScene" uid="uid://b17ggar4b6dc7" path="res://Scenes/Objects/Orange.tscn" id="5_nqpin"]
+[ext_resource type="PackedScene" uid="uid://ccw1h30276ps1" path="res://Scenes/Objects/Apple.tscn" id="6_1c3qq"]
+[ext_resource type="Texture2D" uid="uid://l8lhibtf2ine" path="res://Textures/Platform.png" id="8_a1pfj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xd41y"]
+friction = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8yj7"]
+size = Vector2(220.5, 377.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xd41y"]
+size = Vector2(61.25, 192.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1pfj"]
+size = Vector2(783.8771, 33.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqpin"]
+size = Vector2(35.25, 360.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65xug"]
+size = Vector2(18.8125, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jk6ld"]
+size = Vector2(18.8125, 303.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr5y2"]
+size = Vector2(33.703125, 17.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6f6q"]
+size = Vector2(6.8515625, 40.9375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8ux4"]
+size = Vector2(20.71289, 70.734375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gx7l"]
+size = Vector2(46.625, 677.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n12r3"]
+size = Vector2(174, 74)
+
+[sub_resource type="Animation" id="Animation_e40bh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1142, 412)]
+}
+
+[sub_resource type="Animation" id="Animation_ayc3l"]
+resource_name = "new_animation"
+length = 14.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 7, 14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1142, 412), Vector2(1142, 844), Vector2(1142, 412)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ylc5v"]
+_data = {
+&"RESET": SubResource("Animation_e40bh"),
+&"new_animation": SubResource("Animation_ayc3l")
+}
+
+[node name="Level" type="Node2D" unique_id=1296051694]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=597407398]
+texture = ExtResource("1_mmgbh")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="LevelController" parent="." unique_id=1141996700 instance=ExtResource("2_1c3qq")]
+placementScenes = Array[PackedScene]([ExtResource("3_xd41y"), ExtResource("4_xd41y"), ExtResource("3_xd41y")])
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1040166141]
+position = Vector2(681, 667)
+physics_material_override = SubResource("PhysicsMaterial_xd41y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1322662258]
+texture = ExtResource("4_mmgbh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1393004150]
+position = Vector2(-496.25, 98.25)
+shape = SubResource("RectangleShape2D_q8yj7")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Ground" unique_id=960113919]
+position = Vector2(345, 219)
+shape = SubResource("RectangleShape2D_xd41y")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Ground" unique_id=1813912780]
+position = Vector2(-13, 35)
+rotation = 0.2705157
+shape = SubResource("RectangleShape2D_a1pfj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=107945616]
+position = Vector2(340.375, -170.375)
+shape = SubResource("RectangleShape2D_nqpin")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=1002154161]
+position = Vector2(367.59375, -313.5)
+shape = SubResource("RectangleShape2D_65xug")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=1430030372]
+position = Vector2(362, -142.75)
+shape = SubResource("RectangleShape2D_jk6ld")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Ground" unique_id=1497131165]
+position = Vector2(582.14844, -341.9375)
+shape = SubResource("RectangleShape2D_lr5y2")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Ground" unique_id=1254250894]
+position = Vector2(549.5742, -312.46875)
+shape = SubResource("RectangleShape2D_p6f6q")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Ground" unique_id=2130184237]
+position = Vector2(541.64355, 251.63281)
+shape = SubResource("RectangleShape2D_d8ux4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=991496414]
+position = Vector2(575.6875, 6.3125)
+shape = SubResource("RectangleShape2D_1gx7l")
+
+[node name="Orange" parent="." unique_id=1914092707 instance=ExtResource("5_nqpin")]
+position = Vector2(1012, 271)
+
+[node name="Apple" parent="." unique_id=1710144392 instance=ExtResource("6_1c3qq")]
+position = Vector2(190, 532)
+
+[node name="Platform" type="AnimatableBody2D" parent="." unique_id=1148172088]
+position = Vector2(1142, 412)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=430171211]
+texture = ExtResource("8_a1pfj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=991279992]
+shape = SubResource("RectangleShape2D_n12r3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Platform" unique_id=1206433804]
+libraries/ = SubResource("AnimationLibrary_ylc5v")
+autoplay = &"new_animation"

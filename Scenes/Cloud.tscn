@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cnf4my3dpir6b"]
+
+[ext_resource type="SpriteFrames" uid="uid://11t3s7dhmgkr" path="res://SpriteFrames/Cloud.tres" id="1_igqeb"]
+[ext_resource type="Script" uid="uid://j7utji2rib64" path="res://Scripts/Cloud.cs" id="2_d2ojt"]
+[ext_resource type="PackedScene" uid="uid://cwqmxje7vsjtb" path="res://Scenes/SpikeBall.tscn" id="3_nhpln"]
+[ext_resource type="AudioStream" uid="uid://bem6yycg84gtw" path="res://Audio/Cloud.mp3" id="3_yswr7"]
+
+[node name="Cloud" type="AnimatedSprite2D" unique_id=860054442]
+sprite_frames = ExtResource("1_igqeb")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.07079981
+script = ExtResource("2_d2ojt")
+spikeBallScene = ExtResource("3_nhpln")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2062059819]
+stream = ExtResource("3_yswr7")
+autoplay = true

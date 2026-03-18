@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://be87xtmitdapt"]
+
+[ext_resource type="Script" uid="uid://ca0xp4ojxyijl" path="res://Scripts/GameManager.cs" id="1_7cxpe"]
+[ext_resource type="AudioStream" uid="uid://dsxospwfbp3ib" path="res://Audio/BGM.mp3" id="2_bwyv8"]
+
+[node name="GameManager" type="Node" unique_id=1344153689]
+script = ExtResource("1_7cxpe")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=87173776]
+stream = ExtResource("2_bwyv8")
+autoplay = true

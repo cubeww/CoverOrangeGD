@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cigh5644rs5fi"]
+
+[ext_resource type="Script" uid="uid://n7pg7w3qxjm4" path="res://Scripts/TitleMenu.cs" id="1_2xwo8"]
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="2_6x5y1"]
+[ext_resource type="PackedScene" uid="uid://33sdgeaaqlmu" path="res://Scenes/Levels/Level_1.tscn" id="2_cgfdd"]
+[ext_resource type="Texture2D" uid="uid://c3hfma5rqbey8" path="res://Textures/Hud.png" id="3_6x5y1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cgfdd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8wgm8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_th46o"]
+
+[node name="TitleMenu" type="Node2D" unique_id=699476937]
+script = ExtResource("1_2xwo8")
+startLevel = ExtResource("2_cgfdd")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=286317675]
+texture = ExtResource("2_6x5y1")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1558938212]
+offset_left = 197.0
+offset_top = 76.0
+offset_right = 1122.0
+offset_bottom = 268.0
+theme_override_colors/font_color = Color(1, 0.79607844, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 140
+text = "Cover Orange"
+
+[node name="StartButton" type="Button" parent="." unique_id=2083766403]
+offset_left = 398.0
+offset_top = 579.0
+offset_right = 921.0
+offset_bottom = 711.0
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cgfdd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8wgm8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_th46o")
+text = "Start Game"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=945661796]
+offset_left = -7.0
+offset_top = 792.0
+offset_right = 1287.713
+offset_bottom = 968.0
+texture = ExtResource("3_6x5y1")
+expand_mode = 1
+
+[connection signal="pressed" from="StartButton" to="." method="StartGame"]

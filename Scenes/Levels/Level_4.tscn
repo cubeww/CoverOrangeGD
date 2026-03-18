@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dsq101qeocy2m"]
+
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="1_bqeum"]
+[ext_resource type="PackedScene" uid="uid://dghf4mjwr21nd" path="res://Scenes/LevelController.tscn" id="2_vvme3"]
+[ext_resource type="PackedScene" uid="uid://yv8pjbb6s8t2" path="res://Scenes/Objects/Bucket_2.tscn" id="3_wirjb"]
+[ext_resource type="Texture2D" uid="uid://dj6ck4ia83phk" path="res://Textures/Ground_4.png" id="4_4f37u"]
+[ext_resource type="PackedScene" uid="uid://cdnhquvoc8f35" path="res://Scenes/Objects/Wheel.tscn" id="4_31vnp"]
+[ext_resource type="PackedScene" uid="uid://b17ggar4b6dc7" path="res://Scenes/Objects/Orange.tscn" id="6_qr356"]
+[ext_resource type="PackedScene" uid="uid://c3yls6cs6vhon" path="res://Scenes/Objects/Bomb.tscn" id="7_bqeum"]
+[ext_resource type="PackedScene" uid="uid://vvxnr5mpqq8b" path="res://Scenes/Objects/Ball.tscn" id="8_vvme3"]
+[ext_resource type="Texture2D" uid="uid://crh2y5r1dxdqv" path="res://Textures/Lever.png" id="9_vvme3"]
+[ext_resource type="Texture2D" uid="uid://djj32uijxgwhs" path="res://Textures/Fulcrum.png" id="10_f5hg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8yj7"]
+size = Vector2(165.75, 33.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wirjb"]
+size = Vector2(67.875, 117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31vnp"]
+size = Vector2(73.9375, 429.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqeum"]
+size = Vector2(80.96875, 262.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvme3"]
+size = Vector2(385.48438, 99)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5hg0"]
+size = Vector2(25.371094, 157.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e558k"]
+size = Vector2(30.185547, 157.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qb40t"]
+size = Vector2(45.185547, 140.625)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f5hg0"]
+radius = 64.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f5hg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr356"]
+size = Vector2(363.05304, 39.85614)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e558k"]
+radius = 9.219544
+
+[node name="Level" type="Node2D" unique_id=1296051694]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=597407398]
+texture = ExtResource("1_bqeum")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="LevelController" parent="." unique_id=1141996700 instance=ExtResource("2_vvme3")]
+placementScenes = Array[PackedScene]([ExtResource("3_wirjb"), ExtResource("4_31vnp"), ExtResource("4_31vnp")])
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1040166141]
+position = Vector2(640, 574)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1322662258]
+texture = ExtResource("4_4f37u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1393004150]
+position = Vector2(-207.875, -328.625)
+shape = SubResource("RectangleShape2D_q8yj7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=1047484096]
+position = Vector2(-256.9375, -253.5)
+shape = SubResource("RectangleShape2D_wirjb")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=1291177480]
+position = Vector2(-255.96875, 125.25)
+shape = SubResource("RectangleShape2D_31vnp")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=942951061]
+position = Vector2(-192, 208.5625)
+shape = SubResource("RectangleShape2D_bqeum")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=1751667601]
+position = Vector2(38.257813, 291.5)
+shape = SubResource("RectangleShape2D_vvme3")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Ground" unique_id=328121746]
+position = Vector2(151.31445, 163.375)
+shape = SubResource("RectangleShape2D_f5hg0")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Ground" unique_id=1764473095]
+position = Vector2(223.90723, 164)
+shape = SubResource("RectangleShape2D_e558k")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Ground" unique_id=1944016645]
+position = Vector2(186.40723, 171.6875)
+shape = SubResource("RectangleShape2D_qb40t")
+
+[node name="Orange" parent="." unique_id=1914092707 instance=ExtResource("6_qr356")]
+position = Vector2(464, 184)
+
+[node name="Orange2" parent="." unique_id=315707867 instance=ExtResource("6_qr356")]
+position = Vector2(538, 767)
+
+[node name="Orange3" parent="." unique_id=1820503343 instance=ExtResource("6_qr356")]
+position = Vector2(632, 762)
+
+[node name="Orange4" parent="." unique_id=1412588078 instance=ExtResource("6_qr356")]
+position = Vector2(728, 759)
+
+[node name="Orange5" parent="." unique_id=1893205649 instance=ExtResource("6_qr356")]
+position = Vector2(574, 683)
+
+[node name="Orange6" parent="." unique_id=961963249 instance=ExtResource("6_qr356")]
+position = Vector2(676, 684)
+
+[node name="Bomb" parent="." unique_id=2008995271 instance=ExtResource("7_bqeum")]
+position = Vector2(827, 650)
+
+[node name="CollisionShape2D" parent="Bomb/ExplosionArea" parent_id_path=PackedInt32Array(2008995271, 1201118402) index="0" unique_id=1734456971]
+shape = SubResource("CircleShape2D_f5hg0")
+
+[node name="Ball" parent="." unique_id=538292842 instance=ExtResource("8_vvme3")]
+position = Vector2(351, 431)
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1484353388]
+position = Vector2(473, 616)
+node_a = NodePath("../Fulcrum")
+node_b = NodePath("../Lever")
+
+[node name="Lever" type="RigidBody2D" parent="." unique_id=1535341891]
+position = Vector2(811, 609)
+mass = 0.3
+physics_material_override = SubResource("PhysicsMaterial_f5hg0")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Lever" unique_id=694950474]
+position = Vector2(-175, 2)
+texture = ExtResource("9_vvme3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lever" unique_id=1984840058]
+position = Vector2(-176, 2)
+rotation = -0.027110908
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_qr356")
+
+[node name="Fulcrum" type="StaticBody2D" parent="." unique_id=739800398]
+position = Vector2(473, 616)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fulcrum" unique_id=1752475313]
+texture = ExtResource("10_f5hg0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fulcrum" unique_id=1475204140]
+shape = SubResource("CircleShape2D_e558k")
+
+[editable path="Bomb"]

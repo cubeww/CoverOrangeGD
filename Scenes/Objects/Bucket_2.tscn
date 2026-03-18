@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://yv8pjbb6s8t2"]
+
+[ext_resource type="Texture2D" uid="uid://gaws2asfuyf3" path="res://Textures/Bucket_2.png" id="1_iutl7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kyrtd"]
+bounce = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpfou"]
+size = Vector2(94, 140)
+
+[node name="Bucket" type="RigidBody2D" unique_id=538292842]
+physics_material_override = SubResource("PhysicsMaterial_kyrtd")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1827435566]
+texture = ExtResource("1_iutl7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=491651178]
+shape = SubResource("RectangleShape2D_qpfou")

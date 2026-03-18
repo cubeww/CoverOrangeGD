@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d15x8r16k6nfp"]
+
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="1_rmdh6"]
+[ext_resource type="PackedScene" uid="uid://dghf4mjwr21nd" path="res://Scenes/LevelController.tscn" id="2_njlpq"]
+[ext_resource type="PackedScene" uid="uid://dmq2tnqrp0eyd" path="res://Scenes/Objects/Box.tscn" id="3_hwaxb"]
+[ext_resource type="Texture2D" uid="uid://b0nqg2h2dy3nj" path="res://Textures/Ground.png" id="4_kd1bb"]
+[ext_resource type="PackedScene" uid="uid://b17ggar4b6dc7" path="res://Scenes/Objects/Orange.tscn" id="5_p1ppm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8yj7"]
+size = Vector2(577, 241)
+
+[node name="Level" type="Node2D" unique_id=1296051694]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=597407398]
+texture = ExtResource("1_rmdh6")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="LevelController" parent="." unique_id=1141996700 instance=ExtResource("2_njlpq")]
+placementScenes = Array[PackedScene]([ExtResource("3_hwaxb")])
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1040166141]
+position = Vector2(640, 844)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1322662258]
+texture = ExtResource("4_kd1bb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1393004150]
+position = Vector2(-3.5, -5.5)
+shape = SubResource("RectangleShape2D_q8yj7")
+
+[node name="Orange" parent="." unique_id=1914092707 instance=ExtResource("5_p1ppm")]
+position = Vector2(640, 674)

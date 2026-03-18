@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dmq2tnqrp0eyd"]
+
+[ext_resource type="Texture2D" uid="uid://cg2t2pdviv8r0" path="res://Textures/Box.png" id="1_8s0t8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_42nxc"]
+bounce = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qpfou"]
+size = Vector2(217, 152)
+
+[node name="Box" type="RigidBody2D" unique_id=538292842]
+physics_material_override = SubResource("PhysicsMaterial_42nxc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1827435566]
+texture = ExtResource("1_8s0t8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=491651178]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_qpfou")

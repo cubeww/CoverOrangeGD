@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bpgput8uoqnjr"]
+
+[ext_resource type="Texture2D" uid="uid://bk0xiwmkkrkjc" path="res://Textures/Background.png" id="1_x426a"]
+[ext_resource type="Texture2D" uid="uid://ctyn0rlhdsqc2" path="res://Textures/Ground_7.png" id="2_5uxs7"]
+[ext_resource type="PackedScene" uid="uid://dghf4mjwr21nd" path="res://Scenes/LevelController.tscn" id="2_gps55"]
+[ext_resource type="PackedScene" uid="uid://dmq2tnqrp0eyd" path="res://Scenes/Objects/Box.tscn" id="3_5uxs7"]
+[ext_resource type="PackedScene" uid="uid://b17ggar4b6dc7" path="res://Scenes/Objects/Orange.tscn" id="5_r56ta"]
+[ext_resource type="PackedScene" uid="uid://cdnhquvoc8f35" path="res://Scenes/Objects/Wheel.tscn" id="5_rpb2e"]
+[ext_resource type="Texture2D" uid="uid://c4ahhdasxpd88" path="res://Textures/Ground_6.png" id="6_r56ta"]
+[ext_resource type="PackedScene" uid="uid://ccw1h30276ps1" path="res://Scenes/Objects/Apple.tscn" id="8_oib5v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8yj7"]
+size = Vector2(115.5, 39.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khfvo"]
+size = Vector2(40.75, 397.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nb8rt"]
+size = Vector2(609.6875, 40.4375)
+
+[node name="Level" type="Node2D" unique_id=1296051694]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=597407398]
+texture = ExtResource("1_x426a")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=2063417070]
+position = Vector2(639, 910)
+texture = ExtResource("2_5uxs7")
+
+[node name="LevelController" parent="." unique_id=1141996700 instance=ExtResource("2_gps55")]
+placementScenes = Array[PackedScene]([ExtResource("3_5uxs7"), ExtResource("3_5uxs7"), ExtResource("5_rpb2e"), ExtResource("5_rpb2e"), ExtResource("3_5uxs7")])
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1040166141]
+position = Vector2(640, 593)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1322662258]
+texture = ExtResource("6_r56ta")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1393004150]
+position = Vector2(-366.75, -202.75)
+shape = SubResource("RectangleShape2D_q8yj7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=1779271475]
+position = Vector2(358, -203)
+shape = SubResource("RectangleShape2D_q8yj7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=2088686530]
+position = Vector2(-330.375, 16.125)
+shape = SubResource("RectangleShape2D_khfvo")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=2018502241]
+position = Vector2(321, 16)
+shape = SubResource("RectangleShape2D_khfvo")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ground" unique_id=1512013484]
+position = Vector2(-4.84375, 194.78125)
+shape = SubResource("RectangleShape2D_nb8rt")
+
+[node name="Orange" parent="." unique_id=1914092707 instance=ExtResource("5_r56ta")]
+position = Vector2(999, 325)
+
+[node name="Apple" parent="." unique_id=899901928 instance=ExtResource("8_oib5v")]
+position = Vector2(270, 325)

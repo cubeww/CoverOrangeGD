@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dghf4mjwr21nd"]
+
+[ext_resource type="Script" uid="uid://ccqsavjnish65" path="res://Scripts/LevelController.cs" id="1_50a13"]
+[ext_resource type="Texture2D" uid="uid://dspkkct27raow" path="res://Textures/LimitLine.png" id="2_b2jdb"]
+[ext_resource type="PackedScene" uid="uid://cnf4my3dpir6b" path="res://Scenes/Cloud.tscn" id="2_s8mxj"]
+[ext_resource type="AudioStream" uid="uid://cyi5jjjeq0yuf" path="res://Audio/Placement.mp3" id="4_s8mxj"]
+[ext_resource type="Texture2D" uid="uid://c3hfma5rqbey8" path="res://Textures/Hud.png" id="5_rr3jb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4n24q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_itpnt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ihtwy"]
+
+[node name="LevelController" type="Node2D" unique_id=1141996700]
+script = ExtResource("1_50a13")
+cloudScene = ExtResource("2_s8mxj")
+
+[node name="Preview" type="Area2D" parent="." unique_id=2087759129]
+
+[node name="Sprite2D" type="Sprite2D" parent="Preview" unique_id=746328314]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Preview" unique_id=1348513857]
+
+[node name="LimitLine" type="Sprite2D" parent="." unique_id=1885340999]
+modulate = Color(1, 1, 1, 0.5019608)
+position = Vector2(640, 358)
+texture = ExtResource("2_b2jdb")
+
+[node name="PlaceSound" type="AudioStreamPlayer" parent="." unique_id=1750549861]
+stream = ExtResource("4_s8mxj")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1855787830]
+
+[node name="TextureRect" type="TextureRect" parent="HUD" unique_id=1199749088]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -168.0
+offset_right = 7.7126465
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("5_rr3jb")
+expand_mode = 1
+
+[node name="ResetButton" type="Button" parent="HUD" unique_id=639174766]
+offset_left = 1114.0
+offset_top = 863.0
+offset_right = 1242.0
+offset_bottom = 930.0
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4n24q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_itpnt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ihtwy")
+text = "Reset"
+
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=1399655994]
+unique_name_in_owner = true
+offset_left = 533.0
+offset_top = 869.0
+offset_right = 767.0
+offset_bottom = 957.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=225458348]
+unique_name_in_owner = true
+offset_left = 153.0
+offset_top = 872.0
+offset_right = 389.0
+offset_bottom = 985.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Score: 1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="HUD/ResetButton" to="." method="Reset"]
